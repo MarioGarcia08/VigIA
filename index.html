@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VigIA | Detección temprana de riesgo académico</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="hero" id="dashboard">
+    <nav class="topbar">
+      <a class="brand" href="#dashboard" aria-label="Inicio VigIA">
+        <img class="brand-mark" alt="Logotipo de VigIA" src="logo_VIgIA.png" />
+        <span>
+          <strong>VigIA</strong>
+          <small>Detección temprana del riesgo académico</small>
+        </span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#dashboard">Panel</a></li>
+        <li><a href="#assessment">Evaluación</a></li>
+        <li><a href="#results">Resultados</a></li>
+        <li><a href="#history">Historial</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content">
+      <div>
+        <p class="eyebrow">Sistema educativo de apoyo a la decisión</p>
+        <h1>VigIA</h1>
+        <p class="tagline">Detección temprana del riesgo de abandono académico mediante conceptos de Inteligencia
+          Artificial</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#assessment">Analizar estudiante</a>
+          <a class="btn btn-ghost" href="#dataset">Gestionar dataset</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Resumen IA">
+        <span class="pulse"></span>
+        <h2>Modelo simulado de riesgo</h2>
+        <p>Evalúa asistencia, rendimiento, hábitos de estudio y variables inspiradas en el dataset UCI “Predict
+          Students' Dropout and Academic Success”.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section stats-section" aria-labelledby="statsTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Panel de control</p>
+        <h2 id="statsTitle">Estadísticas generales</h2>
+      </div>
+      <div class="stats-grid" id="statsGrid">
+        <article class="stat-card"><span class="icon">👥</span>
+          <p>Total estudiantes</p><strong id="totalStudents">0</strong>
+        </article>
+        <article class="stat-card"><span class="icon success">✓</span>
+          <p>Riesgo bajo</p><strong id="lowStudents">0</strong>
+        </article>
+        <article class="stat-card"><span class="icon warning">!</span>
+          <p>Riesgo medio</p><strong id="mediumStudents">0</strong>
+        </article>
+        <article class="stat-card"><span class="icon danger">⚠</span>
+          <p>Riesgo alto</p><strong id="highStudents">0</strong>
+        </article>
+        <article class="stat-card"><span class="icon">%</span>
+          <p>Asistencia media</p><strong id="avgAttendance">0%</strong>
+        </article>
+        <article class="stat-card"><span class="icon">★</span>
+          <p>Nota media</p><strong id="avgGpa">0.0</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="section dataset-section" id="dataset" aria-labelledby="datasetTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Gestión de datos</p>
+        <h2 id="datasetTitle">Gestión del dataset</h2>
+        <p>La aplicación carga automáticamente el archivo <strong>data.csv</strong> incluido en el proyecto. Las clases
+          se mapean así: Dropout = Riesgo alto, Enrolled = Riesgo medio, Graduate = Riesgo bajo.</p>
+      </div>
+      <div class="dataset-layout">
+        <div class="panel upload-panel">
+          <h3>Cargar archivo CSV</h3>
+          <p>El archivo se lee directamente en el navegador. No se usa backend ni base de datos externa.</p>
+          <label class="file-drop" for="csvFile">
+            <input type="file" id="csvFile" accept=".csv,text/csv" />
+            <span>Seleccionar CSV</span>
+            <small id="fileName">Cargando data.csv integrado...</small>
+          </label>
+          <div class="button-row">
+            <button class="btn btn-primary" id="loadSampleBtn" type="button">Restaurar dataset integrado</button>
+            <button class="btn btn-outline" id="exportBtn" type="button">Exportar resultados filtrados</button>
+          </div>
+        </div>
+        <div class="panel summary-panel">
+          <h3>Resumen del dataset</h3>
+          <div class="summary-grid">
+            <div><span id="datasetRecords">0</span><small>Registros</small></div>
+            <div><span id="datasetHigh">0</span><small>Alto</small></div>
+            <div><span id="datasetMedium">0</span><small>Medio</small></div>
+            <div><span id="datasetLow">0</span><small>Bajo</small></div>
+          </div>
+          <div class="donut-wrap" aria-label="Distribución porcentual por riesgo">
+            <canvas id="summaryDonut" width="260" height="260"></canvas>
+            <div class="donut-legend" aria-label="Leyenda de riesgo">
+              <span><i class="legend-dot high-dot"></i>Alto <strong id="donutHighPct">0%</strong></span>
+              <span><i class="legend-dot medium-dot"></i>Medio <strong id="donutMediumPct">0%</strong></span>
+              <span><i class="legend-dot low-dot"></i>Bajo <strong id="donutLowPct">0%</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="analytics-grid">
+        <div class="panel chart-card">
+          <h3>Distribución por riesgo</h3>
+          <canvas id="riskChart" width="480" height="260"></canvas>
+        </div>
+        <div class="panel chart-card">
+          <h3>Indicadores medios</h3>
+          <canvas id="indicatorChart" width="480" height="260"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="assessment" aria-labelledby="assessmentTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Evaluación individual</p>
+        <h2 id="assessmentTitle">Formulario de evaluación del estudiante</h2>
+      </div>
+      <form class="assessment-form panel" id="assessmentForm" novalidate>
+        <fieldset>
+          <legend>Información personal</legend>
+          <div class="form-grid">
+            <label>Nombre del estudiante<input type="text" id="studentName" required
+                placeholder="Ej. Ana García" /></label>
+            <label>ID del estudiante<input type="text" id="studentId" required placeholder="Ej. STU-001" /></label>
+            <label>Edad<input type="number" id="age" min="14" max="80" required /></label>
+            <label>Año académico<input type="text" id="academicYear" required placeholder="Ej. 2025/2026" /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Indicadores académicos</legend>
+          <div class="form-grid">
+            <label>Asistencia (%)<input type="number" id="attendance" min="0" max="100" required /></label>
+            <label>GPA / Nota media (0-10)<input type="number" id="gpa" min="0" max="10" step="0.1" required /></label>
+            <label>Asignaturas suspensas<input type="number" id="failedSubjects" min="0" max="20" required /></label>
+            <label>Entrega de tareas (%)<input type="number" id="assignments" min="0" max="100" required /></label>
+            <label>Horas de estudio semanales<input type="number" id="studyHours" min="0" max="80" required /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Indicadores conductuales</legend>
+          <div class="form-grid">
+            <label>Participación en clase<select id="participation" required>
+                <option value="">Seleccionar</option>
+                <option value="low">Baja</option>
+                <option value="medium">Media</option>
+                <option value="high">Alta</option>
+              </select></label>
+            <label>Nivel de motivación<select id="motivation" required>
+                <option value="">Seleccionar</option>
+                <option value="low">Baja</option>
+                <option value="medium">Media</option>
+                <option value="high">Alta</option>
+              </select></label>
+            <label>Incidentes disciplinarios<input type="number" id="incidents" min="0" max="50" required /></label>
+          </div>
+        </fieldset>
+        <p class="form-error" id="formError" aria-live="polite"></p>
+        <div class="form-actions">
+          <button class="analyze-btn" id="analyzeExistingBtn" type="button">Analizar estudiante del dataset</button>
+          <button class="add-btn" id="addStudentBtn" type="submit">Añadir estudiante al dataset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="resultsTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Resultado del modelo</p>
+        <h2 id="resultsTitle">Resultados de predicción IA</h2>
+      </div>
+      <div class="results-grid">
+        <article class="result-card panel" id="riskCard">
+          <p>Porcentaje de riesgo</p>
+          <strong id="riskPercentage">--%</strong>
+          <span id="riskCategory">Sin evaluación</span>
+          <div class="progress">
+            <div id="riskProgress"></div>
+          </div>
+        </article>
+        <article class="alert-box panel" id="riskAlert">Analiza un estudiante o carga un dataset para ver alertas.
+        </article>
+      </div>
+      <article class="chatbot-panel panel" aria-labelledby="chatbotTitle">
+        <div class="chatbot-head">
+          <div>
+            <p class="eyebrow">Asistente docente</p>
+            <h3 id="chatbotTitle">Chatbot de recomendaciones</h3>
+          </div>
+          <span id="chatbotContext">Sin estudiante seleccionado</span>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+          <div class="bot-message">Analiza o selecciona un estudiante del historial y pregúntame por recomendaciones
+            concretas para el aula, asistencia, estudio o seguimiento familiar.</div>
+        </div>
+        <div class="chatbot-input">
+          <input type="text" id="chatbotInput"
+            placeholder="Ej. Dame recomendaciones concretas para mejorar su asistencia" />
+          <button class="btn btn-primary" id="chatbotSend" type="button">Enviar</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="section explain-section" aria-labelledby="explainTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Explainable AI</p>
+        <h2 id="explainTitle">¿Por qué se ha generado esta predicción?</h2>
+      </div>
+      <div class="panel factor-panel" id="factorPanel">
+        <p class="muted">Aquí aparecerán los factores principales que han incrementado el riesgo.</p>
+      </div>
+    </section>
+
+    <section class="section history-section" id="history" aria-labelledby="historyTitle">
+      <div class="section-heading">
+        <p class="eyebrow">Registros</p>
+        <h2 id="historyTitle">Historial de estudiantes</h2>
+      </div>
+      <div class="history-controls panel">
+        <input type="search" id="searchInput" placeholder="Buscar por nombre o ID" />
+        <select id="riskFilter">
+          <option value="all">Todos los riesgos</option>
+          <option value="Bajo">Riesgo bajo</option>
+          <option value="Medio">Riesgo medio</option>
+          <option value="Alto">Riesgo alto</option>
+        </select>
+      </div>
+      <div class="table-wrapper panel">
+        <table id="historyTable">
+          <thead>
+            <tr>
+              <th data-sort="name">Nombre</th>
+              <th data-sort="id">ID</th>
+              <th data-sort="attendance">Asistencia</th>
+              <th data-sort="gpa">GPA</th>
+              <th data-sort="score">Riesgo</th>
+              <th data-sort="level">Nivel</th>
+              <th data-sort="date">Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>VigIA · Aplicación local HTML5, CSS3 y JavaScript Vanilla.</p>
+    <small>Herramienta demostrativa de apoyo educativo. No sustituye la valoración profesional del equipo docente u
+      orientador.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
